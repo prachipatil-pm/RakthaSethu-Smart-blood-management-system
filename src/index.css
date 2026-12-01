@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Noto Sans", "Inter", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Malayalam", Arial, sans-serif;
+  --font-sans: "Inter", "Noto Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Malayalam", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --rs-primary: #7A1F2B;
+  --rs-primary-hover: #631822;
+  --rs-surface: #FFFFFF;
+  --rs-bg: #F5F6F7;
+  --rs-surface-muted: #EBEEF0;
+  --rs-border: #D9DDE1;
+  --rs-text: #252525;
+  --rs-text-muted: #525860;
+  --rs-success: #1F5F3B;
+  --rs-success-bg: #EDF5F0;
+  --rs-success-border: #BBD6C6;
+  --rs-warning: #7A4F0B;
+  --rs-warning-bg: #FDF7EB;
+  --rs-warning-border: #E5CFA3;
+  color-scheme: light;
+}
+
+.dark {
+  --rs-primary: #9E303F;
+  --rs-primary-hover: #B23B4B;
+  --rs-surface: #1B1E23;
+  --rs-bg: #121417;
+  --rs-surface-muted: #24282F;
+  --rs-border: #343A42;
+  --rs-text: #ECEEF0;
+  --rs-text-muted: #A3ABB4;
+  --rs-success: #5FB382;
+  --rs-success-bg: #16291F;
+  --rs-success-border: #2A4D3B;
+  --rs-warning: #D9A754;
+  --rs-warning-bg: #2B2212;
+  --rs-warning-border: #523F1E;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--rs-bg);
+    color: var(--rs-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Strict zero-animation policy across the official portal */
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
